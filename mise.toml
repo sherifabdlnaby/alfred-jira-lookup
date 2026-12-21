@@ -1,6 +1,6 @@
 # Minimum `mise` version. If not matched, will guide user to update.
 # -> Remember to update when relying on newly introduced setting.
-min_version = "2026.12.10" # oldest mise that supports everything in this file
+min_version = "2026.12.14" # oldest mise that supports everything in this file
 
 # ── 🛠️ tools ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 [tools]
@@ -18,11 +18,9 @@ yamlfmt = "0.21"               # YAML format
 typos = "1"                    # spell-check
 lychee = "0.24"                # link checker
 rumdl = "0.3"                  # Markdown lint + format
-shellcheck = "0.11"            # jactionlint lints workflow run: blocks with it
-jactionlint = "2"              # GitHub Actions lint
-zizmor = "1"                   # GitHub Actions security
-pinact = "5"                   # GitHub Actions pin SHAs
-betterleaks = "1"              # secret scanner
+shellcheck = "0.11"            # arbitre lints workflow run: blocks with it
+arbitre = "3"                  # GitHub Actions lint, security, SHA pins
+betterleaks = "2"              # secret scanner
 
 # pre-commit
 hk = "2" # hk.pkl imports this hk's own modules (hk:/), so a bump needs no hk.pkl edit
@@ -99,6 +97,12 @@ set -euo pipefail
 rm -rf build/ src/node_modules/
 echo "Cleaned build/ and src/node_modules/"
 '''
+
+# replaces the shared dev, which starts [daemons]: this repo has none, so dev only checks the setup
+[tasks.dev]
+description = "Check that this checkout is set up (this repo runs no local services)"
+depends = ["doctor"]
+run = 'echo "✅ Set up. This repo runs no local services."'
 
 # ── 🧩 daemons (local services) ───────────────────────────────────────────────────────────────────────────────────────
 # None: the workflow runs inside Alfred and calls Jira directly.

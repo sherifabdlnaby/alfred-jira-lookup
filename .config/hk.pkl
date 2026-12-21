@@ -69,26 +69,11 @@ local commitGates: Mapping<String, Step> = new Mapping<String, Step> {
   ["ryl"] = Builtins.ryl // YAML structure; auto-discovers .config/ryl.toml
   ["yamlfmt"] = Builtins.yamlfmt
 
-  // GitHub Actions
-  ["jactionlint"] = Builtins.jactionlint
-  ["zizmor"] = Builtins.zizmor
-  // pinact resolves Action tags to SHAs via the GitHub API, so it needs a token or it hits the
-  // anonymous rate limit. Prefer $GITHUB_TOKEN (CI injects it); locally fall back to the dev's `gh`
-  // login. gh missing/not-logged-in -> empty token, so pinact runs unauthenticated (rate-limited)
-  // instead of failing the commit. hk `env` values are static, so a `sh -c` prefix resolves the token
-  // at run time and `exec`s the builtin's own argv unchanged. Needs `gh` on PATH (system or [tools]).
-  ["pinact"] = (Builtins.pinact) {
-    prefix =
-      List(
-        "sh",
-        "-c",
-        #"PINACT_GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" exec "$@""#,
-        "sh",
-      )
-  }
+  // GitHub Actions: workflow lint (with shellcheck on run: blocks), security audit, and SHA pins
+  ["arbitre"] = Builtins.arbitre
 
   // Secrets & spelling
-  ["betterleaks"] = (Builtins.betterleaks) { env { ["BETTERLEAKS_CONFIG"] = ".config/betterleaks.toml" } }
+  ["betterleaks"] = (Builtins.betterleaks) { config = ".config/betterleaks.toml" }
   ["typos"] = (Builtins.typos) {
     check_diff = withFlag(Builtins.typos.check_diff, "typos", "--config=.config/typos.toml")
     fix = withFlag(Builtins.typos.fix, "typos", "--config=.config/typos.toml")

@@ -43,6 +43,6 @@ Changing tools, tasks, env, or hooks? Edit the config, don't bolt on scripts, th
 - **`mise.toml`**: the source of truth for `[tools]`, `[tasks]`, `[env]`/`[vars]`, `[settings]`, `[hooks]`, and `[doctor]` (prerequisites mise can't install; `mise run setup` runs `mise doctor project` before it writes the stamp).
 - **`mise.lock`**: resolved versions plus checksums. Commit it; regenerate with `mise lock` after a `[tools]` change (the commit hook fails until you do). Run `mise fmt` after each edit of `mise.toml`.
 - **`.config/mise/`**: project-local state, like the gitignored setup stamp that `setup` writes and the `enter` hook reads. `.config/mise/tasks/shared.toml` holds the tasks that are the same in every repo (`mise.toml` links to it): do not edit it. A new task goes in `mise.toml`; a task longer than a few lines is an executable file task in `.config/mise/tasks/` (like `build`).
-- **`.config/hk.pkl`**: the pre-commit and `check` pipeline (linters and formatters, in Pkl). Add a lint step to the commit or push gates here; linter configs live beside it in `.config/` (plus `.github/zizmor.yml`). JS lint/format config is in `src/eslint.config.mjs` and `.prettierrc.json`.
+- **`.config/hk.pkl`**: the pre-commit and `check` pipeline (linters and formatters, in Pkl). Add a lint step to the commit or push gates here; linter configs live beside it in `.config/`. JS lint/format config is in `src/eslint.config.mjs` and `.prettierrc.json`.
 
 For tool, task, and hook syntax, see the [mise](https://mise.jdx.dev) and [hk](https://hk.jdx.dev) docs.
