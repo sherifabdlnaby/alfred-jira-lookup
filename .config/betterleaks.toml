@@ -1,19 +1,23 @@
-# betterleaks config — https://github.com/betterleaks/betterleaks
-# gitleaks-compatible secret scanner. Keep the built-in rules; add allowlist entries
-# below for confirmed false positives (example keys, test fixtures) instead of disabling.
+# betterleaks secret-scanner config. The hk step passes it with its `config` option:
+# betterleaks does not find this file on its own.
+# Docs: https://github.com/betterleaks/betterleaks/blob/main/docs/config.md
 
+# Add exceptions only for confirmed false positives (example keys, test fixtures), never real
+# secrets. prefilter and filter are Expr expressions: when one returns true, betterleaks skips the
+# item. Keep them above [extend]: TOML puts a key below a table header into that table.
+#
+# # Skips whole files before the scan (by path).
+# prefilter = '''
+# matchesAny(attributes["path"], [
+#   `(?:^|/)test/fixtures/`,
+# ])
+# '''
+#
+# # Skips single findings (by the matched value).
+# filter = '''
+# containsAny(finding["secret"], ["YOUR_JIRA_TOKEN"])
+# '''
+
+# Keep the built-in rule set; your config extends it instead of replacing it.
 [extend]
 useDefault = true
-
-# An [allowlist] with no entries is a config error: uncomment the header with its first entry.
-# [allowlist]
-# paths = [
-#   '''src/node_modules/.*''',
-# ]
-# regexes = [
-#   '''YOUR_JIRA_TOKEN''',
-# ]
-# stopwords = [
-#   "example",
-#   "sample",
-# ]

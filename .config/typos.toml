@@ -14,6 +14,7 @@ extend-exclude = [
 # Whole words to treat as correct, e.g.:
 # alot = "alot"
 Sherif = "Sherif" # the author's name; not a typo of "Sheriff"
+arbitre = "arbitre" # the GitHub Actions linter, not a typo of "arbiter"
 
 [default.extend-identifiers]
 # Code identifiers to treat as correct, e.g.:
