@@ -33,7 +33,7 @@ _.path = ["src/node_modules/.bin"]
 # ── 📏 vars ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 [vars]
 # Increment when you update setup steps, or require users to re-run their setup.
-setup_version = "1"
+setup_version = "2"
 
 # ── ▶️ tasks ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 # The tasks that are the same in every repo are in .config/mise/tasks/shared.toml: dev, dev:down, dev:logs, dev:reset,
