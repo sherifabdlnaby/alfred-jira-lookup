@@ -37,7 +37,7 @@ setup_version = "1"
 
 # ── ▶️ tasks ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 # The tasks that are the same in every repo are in .config/mise/tasks/shared.toml: dev, dev:down, dev:logs, dev:reset,
-# doctor, doctor:setup, setup:proxy, setup:stamp. `mise tasks` lists them all. `build` is .config/mise/tasks/build.
+# doctor, doctor:setup, setup:proxy, setup:stamp. `mise tasks` lists them all.
 [task_config]
 includes = [".config/mise/tasks"]
 

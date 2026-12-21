@@ -255,7 +255,7 @@ jobs:
       MISE_LOCKED: "1" # every install honors mise.lock, also tools `mise run` installs later
     steps:
       # Keeps the checkout token: the next step pushes the tag with it.
-      - name: Checkout # zizmor: ignore[artipacked] -- this job pushes the release tag with the checkout token
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0

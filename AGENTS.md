@@ -30,7 +30,7 @@ Merging to `main` with a bump label (`major` / `minor` / `patch`) tags, builds t
 
 ## Project notes
 
-- The workflow source lives in `src/`: `index.js` (cached search), `search-live.js` (live Jira API), `update-data.js` (cache refresh), `utils/`, and `info.plist` (the real Alfred workflow definition — the root `info.plist` is an unrelated stub).
+- The workflow source lives in `src/`: `index.js` (cached search), `search-live.js` (live Jira API), `update-data.js` (cache refresh), `utils/`, and `info.plist` (the real Alfred workflow definition; the root `info.plist` is an unrelated stub).
 - JS deps install into `src/node_modules` (gitignored). `mise.toml` puts `src/node_modules/.bin` on `PATH` so `eslint`/`prettier`/`run-node` resolve. `mise run build` vendors those deps into the `.alfredworkflow` bundle.
 - **ESLint** uses a flat config at `src/eslint.config.mjs` (`@eslint/js` recommended + node globals); formatting is owned by **Prettier** via the root `.prettierrc.json`. hk's `eslint` step points at `src/eslint.config.mjs` so plugins resolve from `src/node_modules`.
 - `src/info.plist` carries a placeholder version (`1.0.0`); `mise run build --version vX.Y.Z` stamps the real version into a throwaway copy at build time, then restores the placeholder.
