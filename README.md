@@ -89,14 +89,13 @@ echo 'eval "$(mise activate zsh)"'  >> ~/.zshrc   # zsh
 echo 'eval "$(mise activate bash)"' >> ~/.bashrc  # bash
 ```
 
-Restart your shell and confirm with `mise doctor`.
+Restart your shell and confirm with `mise doctor`. In a new clone it can say that the config files are not trusted. That is normal: the setup command trusts them.
 
 </details>
 
 ### 2. Set up the project
 
 ```sh
-mise trust      # allow this repo's mise config to load
 mise run setup  # install pinned tools + JS deps (git hooks self-install)
 ```
 
@@ -105,6 +104,7 @@ mise run setup  # install pinned tools + JS deps (git hooks self-install)
 | Command                                  | What it does                                                                      |
 | ---------------------------------------- | --------------------------------------------------------------------------------- |
 | `mise run check` (alias `mise run lint`) | Run all linters, formatters, and validators. Add `--fix` to auto-fix.             |
+| `mise run test`                          | Run the workflow scripts against a seeded cache (no Jira calls).                  |
 | `mise run build --version vX.Y.Z`        | Build the distributable `.alfredworkflow` (stamps the version into `info.plist`). |
 | `mise tasks`                             | List every available task.                                                        |
 
@@ -112,4 +112,4 @@ Run `mise run <task> --help` to see a task's options.
 
 ### Git hooks
 
-`mise run setup` self-installs git hooks via [hk](https://hk.jdx.dev) (config in `.config/hk.pkl`). On **commit**, staged files are formatted and linted automatically; a **push** runs the slower gates. CI runs both as `mise run check`. Skip them for a WIP commit with `git commit --no-verify`.
+`mise run setup` self-installs git hooks via [hk](https://hk.jdx.dev) (config in `.config/hk.pkl`). On **commit**, staged files are formatted and linted automatically; a **push** runs the slower gates and the tests. CI runs the gates as `mise run check`. Skip them for a WIP commit with `git commit --no-verify`.

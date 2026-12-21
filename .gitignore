@@ -30,3 +30,4 @@ src/info.plist.bak
 
 # Local mise overrides (not shared)
 mise.local.toml
+mise.local.lock
