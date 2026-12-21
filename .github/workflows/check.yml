@@ -10,12 +10,12 @@ on:
     branches: [main]
   schedule:
     # Daily sweep so the default branch can't quietly rot.
-    - cron: "0 0 * * *"
+    - cron: '0 0 * * *'
   # Run manually, pick the scope: --all (whole tree) or --pr (this branch's diff vs the default branch).
   workflow_dispatch:
     inputs:
       scope:
-        description: "Files to check"
+        description: Files to check
         type: choice
         options: [all, pr]
         default: all
@@ -35,32 +35,32 @@ jobs:
     outputs:
       outcome: ${{ steps.check.outcome }}
     env:
-      MISE_LOCKED: "1" # every install honors mise.lock, also lazy/task tools `mise run` installs later
+      MISE_LOCKED: '1'  # every install honors mise.lock, also lazy/task tools `mise run` installs later
       # Pretty colors in the CI!
-      CLICOLOR_FORCE: "1"
-      FORCE_COLOR: "1"
+      CLICOLOR_FORCE: '1'
+      FORCE_COLOR: '1'
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 0 # full history so `check --pr` can diff against the default branch
+          fetch-depth: 0  # full history so `check --pr` can diff against the default branch
           persist-credentials: false
       # Cache downloads, not installs: `--locked` re-checks each download against mise.lock.
       - name: Cache mise downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-cas-${{ runner.os }}-${{ hashFiles('mise.lock') }}
           restore-keys: mise-cas-${{ runner.os }}-
       - name: Setup mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca  # v5.6.0
         with:
-          version: "2026.12.14" # pin mise itself, not just the action
+          version: 2026.12.14  # pin mise itself, not just the action
           install: true
-          cache: false # see the cache step above
+          cache: false  # see the cache step above
           experimental: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # SO tool installs don't hit API rate limits
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # SO tool installs don't hit API rate limits
       # eslint and prettier run from src/node_modules/.bin.
       - name: Install deps
         run: mise run deps
@@ -69,9 +69,9 @@ jobs:
       - name: Run check
         id: check
         env:
-          EVENT: ${{ github.event_name }} # via env, never interpolated (zizmor: template-injection)
-          GITHUB_TOKEN: ${{ github.token }} # mise-action keeps its token to its own step; lazy installs need one here
-          SCOPE_INPUT: ${{ inputs.scope }} # 'all'|'pr' on manual dispatch; empty on PR/schedule
+          EVENT: ${{ github.event_name }}  # via env, never interpolated (zizmor: template-injection)
+          GITHUB_TOKEN: ${{ github.token }}  # mise-action keeps its token to its own step; lazy installs need one here
+          SCOPE_INPUT: ${{ inputs.scope }}  # 'all'|'pr' on manual dispatch; empty on PR/schedule
           BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           REF_NAME: ${{ github.ref_name }}
         run: |
@@ -92,22 +92,22 @@ jobs:
     permissions:
       contents: read
     env:
-      MISE_LOCKED: "1"
+      MISE_LOCKED: '1'
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - name: Cache mise downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-cas-${{ runner.os }}-${{ hashFiles('mise.lock') }}
           restore-keys: mise-cas-${{ runner.os }}-
       - name: Setup mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca  # v5.6.0
         with:
-          version: "2026.12.14"
+          version: 2026.12.14
           install: true
           cache: false
           experimental: true
@@ -115,7 +115,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Run tests
         env:
-          GITHUB_TOKEN: ${{ github.token }} # lazy installs need one here
+          GITHUB_TOKEN: ${{ github.token }}  # lazy installs need one here
         run: mise run test
   # Smoke-test the packaged artifact on every PR / schedule so a broken build cannot merge.
   build:
@@ -125,22 +125,22 @@ jobs:
     permissions:
       contents: read
     env:
-      MISE_LOCKED: "1"
+      MISE_LOCKED: '1'
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - name: Cache mise downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-cas-${{ runner.os }}-${{ hashFiles('mise.lock') }}
           restore-keys: mise-cas-${{ runner.os }}-
       - name: Setup mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca  # v5.6.0
         with:
-          version: "2026.12.14"
+          version: 2026.12.14
           install: true
           cache: false
           experimental: true
@@ -164,7 +164,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Comment lint status
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         env:
           OUTCOME: ${{ needs.check.outputs.outcome }}
         with:
