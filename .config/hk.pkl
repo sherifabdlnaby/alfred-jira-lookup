@@ -126,6 +126,19 @@ hooks {
     steps {
       ...pushGates
       ...testGates
+      // Scan pushed commit history to catch a secret a later commit removed (requires a ref range,
+      // so `check` keeps the file scan).
+      ["betterleaks-commits"] = (Builtins.betterleaks) {
+        scan = "commits"
+        config = ".config/betterleaks.toml"
+      }
+    }
+  }
+
+  // Commit message ({{commit_msg_file}}): no-op.
+  ["commit-msg"] {
+    steps {
+    // ["conventional-commit"] = Builtins.check_conventional_commit
     }
   }
 }
