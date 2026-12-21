@@ -44,7 +44,7 @@ local commitGates: Mapping<String, Step> = new Mapping<String, Step> {
     check = withFlag(Builtins.eslint.check, "eslint", "--config=src/eslint.config.mjs")
     fix = withFlag(Builtins.eslint.fix, "eslint", "--config=src/eslint.config.mjs")
   }
-  // Prettier owns JS + JSON only. YAML is yamlfmt's, Markdown is rumdl's; keeping each
+  // Prettier owns JS + JSON only. YAML is ryl_format's, Markdown is rumdl's; keeping each
   // format to a single formatter avoids the two fighting over the same files.
   ["prettier"] = (Builtins.prettier) {
     glob = List("src/**/*.js", "src/**/*.mjs", "src/**/*.cjs", "**/*.json")
@@ -63,11 +63,14 @@ local commitGates: Mapping<String, Step> = new Mapping<String, Step> {
   ["destroyed_symlinks"] = Builtins.destroyed_symlinks
   ["detect_private_key"] = Builtins.detect_private_key
 
+  // Shell
+  ["shfmt"] = Builtins.shfmt
+
   // Config-file formats
   ["mise"] = Builtins.mise
   ["taplo"] = Builtins.taplo
   ["ryl"] = Builtins.ryl // YAML structure; auto-discovers .config/ryl.toml
-  ["yamlfmt"] = Builtins.yamlfmt
+  ["ryl_format"] = Builtins.ryl_format
 
   // GitHub Actions: workflow lint (with shellcheck on run: blocks), security audit, and SHA pins
   ["arbitre"] = Builtins.arbitre
