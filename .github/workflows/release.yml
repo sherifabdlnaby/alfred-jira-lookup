@@ -89,7 +89,7 @@ jobs:
       - name: Bump gate & version preview
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}  # via env, never interpolated (zizmor: template-injection)
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}  # via env, never interpolated (template-injection)
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
@@ -191,7 +191,7 @@ jobs:
           (github.event_name == 'push' && steps.pr.outputs.skip != 'true') || github.event_name == 'workflow_dispatch'
         id: compute
         env:
-          INPUT_VERSION: ${{ inputs.version }}  # user-controllable; via env, never interpolated (zizmor: template-injection)
+          INPUT_VERSION: ${{ inputs.version }}  # user-controllable; via env, never interpolated (template-injection)
           INPUT_BUMP: ${{ inputs.bump }}
           INPUT_PRERELEASE: ${{ inputs.prerelease }}
           LABEL_BUMP: ${{ steps.pr.outputs.bump }}
@@ -276,7 +276,7 @@ jobs:
         with:
           version: 2026.12.14  # pin mise itself, not just the action
           install: true
-          cache: false  # one-shot release build; no cache to poison (zizmor: cache-poisoning)
+          cache: false  # one-shot release build; no cache to poison (cache-poisoning)
           experimental: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # so tool installs don't hit API rate limits
