@@ -1,5 +1,7 @@
 # Alfred Jira Lookup
 
+<img src="src/icon.png" width="128" alt="alfred-jira-lookup icon">
+
 Alfred workflow to quickly search through your Jira issues; It keeps a local cache for instant results, as well as looking up Jira in the background for live results.
 
 > This workflow is originally a fork of [alfred-jira-search](https://github.com/titouanmathis/alfred-jira-search) by [titouanmathis](https://github.com/titouanmathis), that I modified, enhanced, and skimmed to my needs.
